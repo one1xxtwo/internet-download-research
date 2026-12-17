@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="인터넷 다운로드 시간과 네트워크 성능에 관한 해외 기술 자료 요약">
+  <title>인터넷 다운로드 시간과 네트워크 성능</title>
+  <style>
+    :root {
+      --ink: #20252b;
+      --muted: #68717d;
+      --line: #e5e8ec;
+      --soft: #f6f8fa;
+      --accent: #315d78;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
+                   "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .wrap { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); }
+    nav {
+      min-height: 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .brand { font-weight: 750; letter-spacing: -.03em; }
+    .nav-links { display: flex; gap: 20px; font-size: .9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .hero { padding: 76px 0 64px; }
+    .eyebrow {
+      color: var(--accent); font-size: .82rem; font-weight: 750;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 {
+      max-width: 760px; margin: 14px 0 18px;
+      font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2;
+      letter-spacing: -.055em;
+    }
+    .lead { max-width: 680px; color: var(--muted); font-size: 1.08rem; }
+    .hero-note {
+      margin-top: 30px; padding: 16px 18px; border-left: 3px solid var(--accent);
+      background: var(--soft); color: #46515c; max-width: 700px;
+    }
+    section { padding: 54px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--muted); font-size: .82rem; font-weight: 700; }
+    h2 { margin: 5px 0 12px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .section-intro { margin: 0 0 28px; color: var(--muted); max-width: 720px; }
+    .source {
+      display: grid; grid-template-columns: 1fr auto; gap: 20px;
+      padding: 25px 0; border-top: 1px solid var(--line);
+    }
+    .source:first-of-type { border-top: 0; }
+    .tag {
+      display: inline-block; padding: 3px 9px; margin-bottom: 9px;
+      background: var(--soft); border-radius: 4px; color: #53616d;
+      font-size: .76rem; font-weight: 700;
+    }
+    h3 { margin: 0 0 5px; font-size: 1.22rem; letter-spacing: -.025em; }
+    .meta { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+    .source p { margin: 8px 0; }
+    .quote {
+      margin: 16px 0 10px; padding: 13px 16px;
+      background: var(--soft); border-left: 2px solid #9aaab7;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #303a43; line-height: 1.6;
+    }
+    .translation { color: var(--muted); font-size: .94rem; }
+    .source-link {
+      align-self: start; white-space: nowrap; font-size: .9rem;
+      font-weight: 650; text-decoration: none;
+    }
+    .source-link:hover { text-decoration: underline; }
+    .takeaways {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 24px;
+    }
+    .takeaway { padding: 18px; background: var(--soft); border-radius: 6px; }
+    .takeaway strong { display: block; margin-bottom: 5px; }
+    .takeaway p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .conclusion {
+      padding: 22px 24px; background: #f3f6f8; border-radius: 6px;
+      font-size: 1.02rem;
+    }
+    .sources-list { padding-left: 20px; color: var(--muted); }
+    .sources-list li { margin: 9px 0; }
+    footer { padding: 28px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 30px, 900px); }
+      .hero { padding: 54px 0 46px; }
+      .nav-links { gap: 11px; font-size: .8rem; }
+      .source { grid-template-columns: 1fr; gap: 8px; }
+      .source-link { justify-self: start; }
+      .takeaways { grid-template-columns: 1fr; }
+      section { padding: 42px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="주요 메뉴">
+        <div class="brand">수학 탐구 자료</div>
+        <div class="nav-links">
+          <a href="#sources">참고 자료</a>
+          <a href="#summary">핵심 정리</a>
+          <a href="#references">출처</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" style="border:0">
+        <div class="eyebrow">NETWORK PERFORMANCE · RESEARCH</div>
+        <h1>인터넷 다운로드 시간과<br>네트워크 성능</h1>
+        <p class="lead">
+          파일 용량과 다운로드 속도의 관계를 수학적으로 살펴보고,
+          실제 인터넷 환경에서는 다운로드 시간이 달라질 수 있는 이유를
+          해외 기술 자료를 통해 알아본다.
+        </p>
+        <div class="hero-note">
+          <strong>자료 조사 목적</strong><br>
+          이론적으로 계산한 다운로드 시간과 실제 다운로드 시간 사이에 차이가
+          생기는 원인을 네트워크 성능 및 사용자 환경의 관점에서 정리한다.
+        </div>
+      </section>
+
+      <section id="sources">
+        <div class="section-kicker">01 / REFERENCE MATERIALS</div>
+        <h2>해외 참고 자료</h2>
+        <p class="section-intro">
+          네트워크 성능 평가 기준, 데이터센터 네트워크의 전송 특성,
+          실제 가정용 인터넷 환경을 다룬 세 자료를 요약했다.
+        </p>
+
+        <article class="source">
+          <div>
+            <span class="tag">핵심 참고 자료 · 2008년 3월</span>
+            <h3>IETF RFC 5166</h3>
+            <p class="meta"><em>Metrics for the Evaluation of Congestion Control Mechanisms</em> · IETF</p>
+            <div class="quote">“flow-based metrics can consider end-to-end transfer times for file transfers”</div>
+            <p class="translation">해석: 흐름 기반 지표는 파일 전송의 시작부터 끝까지 걸리는 시간을 고려할 수 있다.</p>
+            <p>
+              파일 전송에 걸리는 시간은 네트워크 성능을 평가하는 요소가 될 수 있다.
+              또한 처리량, 지연, 데이터 손실률 등을 함께 살펴야 실제 전송 성능을
+              더 폭넓게 이해할 수 있다.
+            </p>
+          </div>
+          <a class="source-link" href="https://www.rfc-editor.org/rfc/rfc5166.html" target="_blank" rel="noopener noreferrer">공식 원문 ↗</a>
+        </article>
+
+        <article class="source">
+          <div>
+            <span class="tag">보충 참고 자료 · 2017년 8월</span>
+            <h3>IETF RFC 8238</h3>
+            <p class="meta"><em>Data Center Benchmarking Terminology</em> · IETF</p>
+            <div class="quote">“a very small loss can have a dramatic effect on application throughput”</div>
+            <p class="translation">해석: 아주 적은 데이터 손실도 응용 프로그램의 데이터 전송 성능에 큰 영향을 줄 수 있다.</p>
+            <p>
+              데이터 손실은 응용 프로그램이 실제로 활용할 수 있는 전송 성능에
+              영향을 줄 수 있다. 전체 전송량과 실제로 전달되어 활용되는 데이터량을
+              구분하는 굿풋(Goodput) 개념도 소개한다.
+            </p>
+          </div>
+          <a class="source-link" href="https://www.rfc-editor.org/rfc/rfc8238.html" target="_blank" rel="noopener noreferrer">공식 원문 ↗</a>
+        </article>
+
+        <article class="source">
+          <div>
+            <span class="tag">실제 인터넷 환경 참고 자료 · 2009년</span>
+            <h3>FCC · Broadband Performance</h3>
+            <p class="meta">OBI Technical Paper No. 4 · 미국 연방통신위원회</p>
+            <div class="quote">“The gap is due to a variety of factors”</div>
+            <p class="translation">해석: 이러한 차이는 다양한 요인으로 인해 발생한다.</p>
+            <p>
+              실제 인터넷 성능은 회선뿐 아니라 컴퓨터 성능과 가정 내 Wi-Fi 환경 등
+              여러 요인의 영향을 받을 수 있다. 콘텐츠 전송 네트워크(CDN)와 서버의
+              위치도 데이터 전달 과정과 관련이 있다.
+            </p>
+          </div>
+          <a class="source-link" href="https://docs.fcc.gov/public/attachments/DOC-300902A1.pdf" target="_blank" rel="noopener noreferrer">원문 PDF ↗</a>
+        </article>
+      </section>
+
+      <section id="summary">
+        <div class="section-kicker">02 / KEY POINTS</div>
+        <h2>핵심 내용 정리</h2>
+        <p class="section-intro">
+          세 자료를 종합하면 실제 다운로드 시간은 단순한 속도 계산 외에도
+          네트워크와 사용자 환경의 영향을 받을 수 있다.
+        </p>
+        <div class="takeaways">
+          <div class="takeaway">
+            <strong>전송 지연과 손실</strong>
+            <p>데이터가 전달되는 과정에서 발생하는 지연과 손실은 실제 전송 성능에 영향을 줄 수 있다.</p>
+          </div>
+          <div class="takeaway">
+            <strong>실제 전달 데이터</strong>
+            <p>네트워크에서 전송한 전체 데이터와 사용자가 실제로 활용하는 데이터량은 다를 수 있다.</p>
+          </div>
+          <div class="takeaway">
+            <strong>사용자·서버 환경</strong>
+            <p>컴퓨터 성능, Wi-Fi 환경, 콘텐츠 서버의 위치 등도 다운로드 성능과 관련이 있다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-kicker">03 / CONCLUSION</div>
+        <h2>보고서와의 연관성</h2>
+        <div class="conclusion">
+          파일 용량을 다운로드 속도로 나누어 구한 시간은 이상적인 조건을 가정한
+          수학적 예측값이다. 실제 환경에서는 전송 지연과 데이터 손실, 기기 및
+          무선 네트워크 환경 등 여러 요인으로 인해 다운로드 시간이 달라질 수 있다.
+          따라서 수학적 모델의 결과를 현실에 적용할 때는 이러한 조건도 함께
+          고려해야 한다.
+        </div>
+      </section>
+
+      <section id="references">
+        <div class="section-kicker">04 / ORIGINAL SOURCES</div>
+        <h2>원문 출처</h2>
+        <ol class="sources-list">
+          <li><a href="https://www.rfc-editor.org/rfc/rfc5166.html" target="_blank" rel="noopener noreferrer">IETF RFC 5166 — Metrics for the Evaluation of Congestion Control Mechanisms</a></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc8238.html" target="_blank" rel="noopener noreferrer">IETF RFC 8238 — Data Center Benchmarking Terminology</a></li>
+          <li><a href="https://docs.fcc.gov/public/attachments/DOC-300902A1.pdf" target="_blank" rel="noopener noreferrer">FCC — Broadband Performance (OBI Technical Paper No. 4)</a></li>
+        </ol>
+        <p class="translation">
+          참고: 인용한 영어 표현과 설명은 제공된 조사 내용을 바탕으로 요약했다.
+          과제에 직접 인용할 경우에는 각 공식 원문에서 문장 전체와 문맥을 확인하는 것이 좋다.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">수학 탐구 보고서 참고 자료 · 인터넷 다운로드 시간과 네트워크 성능</div>
+  </footer>
+</body>
+</html>
